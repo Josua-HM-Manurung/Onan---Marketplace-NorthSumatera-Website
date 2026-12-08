@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Builds
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+
+# Secrets — keep only the .env.example files in git
+.env
+.env.*
+!.env.example
+
+# Uploaded learning materials
+apps/api/storage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

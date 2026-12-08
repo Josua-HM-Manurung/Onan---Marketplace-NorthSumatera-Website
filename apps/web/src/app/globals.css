@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/*
+ * Onan design tokens. The palette is the Batak "bonang manalu": red, black and white, the three
+ * colours of gorga carvings and of the three-strand thread. Everything else is a neutral grey.
+ * Legacy token names (emas, toba, hijau) are kept so older class names still resolve, but they
+ * now map onto the same three colours and greys.
+ */
+@theme {
+  --color-gorga-50: #fbefee;
+  --color-gorga-100: #f5d9d7;
+  --color-gorga-200: #e9aaa5;
+  --color-gorga-300: #d97a73;
+  --color-gorga-400: #c84b42;
+  --color-gorga-500: #b8261d;
+  --color-gorga-600: #a51f17;
+  --color-gorga-700: #861812;
+  --color-gorga-800: #64120d;
+
+  --color-ijuk: #17120f;
+  --color-ijuk-soft: #574e4a;
+  --color-ijuk-muted: #8a817c;
+
+  --color-abu-50: #f6f5f3;
+  --color-abu-100: #eceae7;
+  --color-abu-200: #dcd8d4;
+  --color-abu-300: #c4bfba;
+
+  /* Legacy aliases, all inside the three-colour palette. */
+  --color-emas-100: #f1efec;
+  --color-emas-300: #e6e2dd;
+  --color-emas-400: #17120f;
+  --color-emas-500: #17120f;
+  --color-emas-800: #17120f;
+  --color-toba-50: #f6f5f3;
+  --color-toba-100: #eceae7;
+  --color-toba-500: #17120f;
+  --color-toba-700: #17120f;
+  --color-toba-800: #17120f;
+  --color-hijau-50: #f6f5f3;
+  --color-hijau-500: #574e4a;
+  --color-hijau-700: #17120f;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-figtree), ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gorga-600);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-stretch: 112%;
+  }
+  .font-wide {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  /*
+   * Gorga frieze ("ipon-ipon"): a row of carved teeth, red with a white inner cut, on black.
+   * Used once per screen at most: hero edge, footer edge, auth panel.
+   */
+  .gorga-band {
+    background-color: var(--color-ijuk);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 14 L7 2 L14 14 Z' fill='%23a51f17'/%3E%3Cpath d='M14 14 L21 2 L28 14 Z' fill='%23a51f17'/%3E%3Cpath d='M4.2 14 L7 9 L9.8 14 Z' fill='%23fff'/%3E%3Cpath d='M18.2 14 L21 9 L23.8 14 Z' fill='%23fff'/%3E%3Cpath d='M10.5 0 L14 6 L17.5 0 Z' fill='%23fff'/%3E%3C/svg%3E");
+    background-size: auto 100%;
+    background-repeat: repeat-x;
+  }
+  /* The three-strand thread (bonang manalu): a hairline of red, white and black. */
+  .ulos-stripes {
+    background: linear-gradient(var(--color-gorga-600) 0 33.3%, #fff 33.3% 66.6%, var(--color-ijuk) 66.6%);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.625rem 1.15rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    transition: background-color 150ms, color 150ms, box-shadow 150ms;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-gorga-600);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-gorga-700);
+  }
+  .btn-outline {
+    color: var(--color-ijuk);
+    box-shadow: inset 0 0 0 1.5px var(--color-ijuk);
+    background: transparent;
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: var(--color-ijuk);
+    color: #fff;
+  }
+  .btn-quiet {
+    color: var(--color-ijuk);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-abu-200);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: var(--color-abu-50);
+  }
+  .btn-dark {
+    background: var(--color-ijuk);
+    color: #fff;
+  }
+  .btn-dark:hover:not(:disabled) {
+    background: #000;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.625rem;
+    border: 1px solid var(--color-abu-200);
+    background: #fff;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.9375rem;
+    color: var(--color-ijuk);
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field::placeholder {
+    color: var(--color-ijuk-muted);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ijuk);
+    box-shadow: 0 0 0 3px var(--color-abu-100);
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  /* A quiet surface: tonal, no outline. Used for panels in account, seller and admin pages. */
+  .panel {
+    border-radius: 1rem;
+    background: var(--color-abu-50);
+    padding: 1.25rem;
+  }
+  .card {
+    border-radius: 1rem;
+    background: var(--color-abu-50);
+  }
+  /* Prices are always set in the display face with tabular figures. */
+  .price {
+    font-family: var(--font-display);
+    font-stretch: 105%;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .link:hover {
+    color: var(--color-gorga-700);
+  }
+}
+
+@keyframes kedip {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "onan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Onan: marketplace produk khas Sumatera Utara — banyak penjual, varian & stok, flash sale, voucher, checkout dengan Midtrans, ulasan, dashboard penjual dan admin.",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev:api": "npm run start:dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "test": "npm test -w apps/api && npm test -w apps/web",
+    "db:migrate": "npm run db:migrate -w apps/api",
+    "db:seed": "npm run db:seed -w apps/api"
+  }
+}
